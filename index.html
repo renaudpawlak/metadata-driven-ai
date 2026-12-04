@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!--
+    TODO before publishing — search for these placeholders:
+      ARXIV_ID   -> the arXiv identifier, e.g. 2512.01234
+      PAGE_URL   -> the GitHub Pages URL, e.g. https://<user>.github.io/<repo>
+  -->
+
+  <title>Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs</title>
+  <meta name="title" content="Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs">
+  <meta name="description" content="Keep the data away from the LLM: only metadata crosses a one-way inference boundary, and the program the model writes is kept and re-run without further inference.">
+  <meta name="keywords" content="Metadata-Driven AI, Large Language Models, Architectural Pattern, Code Generation, Code-to-Data, Data Sovereignty, Inference Cost, Small Language Models, Frugal AI, Explainable AI, Document Extraction, GeoAI, Smart Cities">
+  <meta name="author" content="Renaud Pawlak, Armen Sulejmani, Jordi Cabot">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Luxembourg Institute of Science and Technology (LIST)">
+  <meta property="og:title" content="Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs">
+  <meta property="og:description" content="Keep the data away from the LLM: only metadata crosses a one-way inference boundary, and the program the model writes is kept and re-run without further inference.">
+  <meta property="og:url" content="PAGE_URL/">
+  <meta property="og:image" content="PAGE_URL/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Participants and artifacts of the Metadata-Driven AI pattern">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs">
+  <meta name="twitter:description" content="Keep the data away from the LLM: only metadata crosses a one-way inference boundary, and the program the model writes is kept and re-run without further inference.">
+  <meta name="twitter:image" content="PAGE_URL/static/images/social_preview.png">
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs">
+  <meta name="citation_author" content="Pawlak, Renaud">
+  <meta name="citation_author" content="Sulejmani, Armen">
+  <meta name="citation_author" content="Cabot, Jordi">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="ARXIV_ID">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/ARXIV_ID">
+
+  <meta name="theme-color" content="#2563eb">
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <style>
+    .figure { margin: 1.5rem 0 0.5rem; text-align: center; }
+    .figure img { max-width: 100%; height: auto; border-radius: 6px; }
+    .figure figcaption { font-size: 0.95rem; color: #4a4a4a; margin-top: 0.6rem; text-align: left; }
+    .tldr { font-size: 1.2rem; line-height: 1.6; }
+    .tldr strong { color: #2563eb; }
+    .content table td, .content table th { vertical-align: top; }
+    .content table th { white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    .case-card { height: 100%; }
+    .case-card .card-image img { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; }
+    .case-card .placeholder-img { height: 220px; display: flex; align-items: center; justify-content: center;
+                                  background: #eef2ff; color: #2563eb; font-size: 4rem; }
+    .key-numbers .box { text-align: center; height: 100%; }
+    .key-numbers .num { font-size: 2.2rem; font-weight: 800; color: #2563eb; line-height: 1.1; }
+    .key-numbers .lbl { font-size: 0.95rem; color: #4a4a4a; margin-top: 0.4rem; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs",
+    "author": [
+      {"@type": "Person", "name": "Renaud Pawlak", "affiliation": {"@type": "Organization", "name": "Luxembourg Institute of Science and Technology (LIST)"}},
+      {"@type": "Person", "name": "Armen Sulejmani", "affiliation": {"@type": "Organization", "name": "Luxembourg Institute of Science and Technology (LIST)"}},
+      {"@type": "Person", "name": "Jordi Cabot", "affiliation": {"@type": "Organization", "name": "Luxembourg Institute of Science and Technology (LIST)"}}
+    ],
+    "datePublished": "2026",
+    "url": "PAGE_URL/",
+    "image": "PAGE_URL/static/images/social_preview.png",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+
+  <!-- Title / authors / links -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Metadata-Driven AI</h1>
+            <h2 class="subtitle is-3">An Architectural Pattern for Sustainable Data Analysis with LLMs</h2>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Renaud Pawlak,</span>
+              <span class="author-block">Armen Sulejmani,</span>
+              <span class="author-block">Jordi Cabot</span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Luxembourg Institute of Science and Technology (LIST)</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/ARXIV_ID" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/ARXIV_ID" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#BibTeX" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-quote-right"></i></span>
+                    <span>Cite</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <p class="tldr has-text-centered">
+          <strong>Bring the code to the data, not the data to the model.</strong><br>
+          Only <em>metadata</em> crosses a one-way <em>inference boundary</em> to the LLM.
+          The program it returns &mdash; a <em>formula</em> &mdash; runs next to the data and is kept,
+          so inference is paid <strong>once per analysis</strong>, not once per run.
+        </p>
+        <figure class="figure">
+          <img src="static/images/pattern.png" alt="Participants and artifacts of the Metadata-Driven AI pattern: the Orchestrator sends metadata across the inference boundary to the Generator (LLM), which returns a formula executed locally by the Executor on the real data.">
+          <figcaption>Participants and artifacts of the pattern. The Orchestrator is the only participant that talks to the Generator, and it only ever sends metadata. The formula runs in a local Executor; external services, if any, are reached through an allow-listed proxy.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Large Language Models (LLMs) let users analyse data in natural language, either by giving the data to the model to read directly or by having the model generate code to process it. Both routes send the data, or fragments of it, to the model; both pay for inference on every run; and the code a model writes to answer a question is usually discarded once the question is answered. We present <em>Metadata-Driven AI</em>, an architectural pattern that keeps the data away from the model and turns each analysis into a reusable program. Only <em>metadata</em> (not the actual data) crosses a one-way <em>inference boundary</em> to the LLM.
+              The program the LLM returns runs next to the data and is kept, so that inference is paid once per analysis rather than once per run. We describe the pattern together with a simple cost model, a measurement of how little information crosses the boundary on public datasets, and a benchmark showing that a small, locally hosted model can serve as the generator. We illustrate the pattern on three applications, each built on a different implementation of it: geospatial photovoltaic prospection over live public APIs, extraction of portfolio positions from bank statements, and a conversational assistant over smart-city dashboards.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="section">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">The problem with LLM-based data analysis today</h2>
+      <p>Whether an assistant reads the data into its context or runs a code-interpreter agent, five issues recur:</p>
+      <ol>
+        <li><strong>It consumes tokens, run after run.</strong> Inference is paid again every time the analysis is repeated.</li>
+        <li><strong>It is not deterministic.</strong> The model decides how to process the data, by undocumented criteria, so the same request may yield different answers.</li>
+        <li><strong>The data reaches the model.</strong> Files are uploaded, and previews, printed values and errors flow back into the context. Nothing bounds what the model sees.</li>
+        <li><strong>The generated code is disposable.</strong> There is no durable, auditable program to re-run on next month's file.</li>
+        <li><strong>Model, execution and data are colocated at the provider</strong>, which makes on-premises data, internal systems or a self-hosted model hard to use.</li>
+      </ol>
+      <p>
+        Metadata-Driven AI addresses all five by construction, following a principle that trusted research environments adopted long before LLMs:
+        <em>bring the code to the data, not the data to the analyst</em> &mdash; with the LLM in the role of the analyst who never sees the data.
+      </p>
+    </div>
+  </section>
+
+  <!-- Example -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">A walk-through</h2>
+      <p>
+        A user uploads <code>birdstrikes</code> (10,000 wildlife-strike reports, 14 columns, 1.2&nbsp;MB) and asks:
+        <em>&ldquo;Which five wildlife species caused the highest total damage cost, and how many strikes does each account for?&rdquo;</em>
+      </p>
+      <p>
+        The client derives a 4&nbsp;KB description of the table (column types, ranges, category lists &mdash; about 1,000 tokens, <strong>300&times; smaller</strong> than the data) and sends only that to the LLM.
+        The returned formula runs locally on the real data and is kept. Next year's file is processed by the stored formula, <strong>without any LLM call</strong>.
+      </p>
+      <figure class="figure">
+        <img src="static/images/nutshell.png" alt="Sequence diagram: at design time, metadata and intent cross the inference boundary once and a formula comes back; at run time, the stored formula is applied to new data without the LLM." style="max-width: 760px;">
+        <figcaption>A typical Metadata-Driven analysis sequence. Only one message ever crosses the boundary: the system prompt, the metadata and the intent. Neither the data nor the result does.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Workflows -->
+  <section class="section">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">Design time and run time</h2>
+      <p>
+        At <strong>design time</strong>, the user iterates with the Generator, which only sees metadata, until the formula produces the expected result on the real data.
+        Execution feedback (errors, logs) is returned to the model only when, and in the form, the application allows.
+        At <strong>run time</strong>, a stored formula is selected, its declared dependencies are checked against the new data, and it is executed &mdash; no inference.
+      </p>
+      <figure class="figure">
+        <img src="static/images/workflows.png" alt="The two workflows of the pattern: design time (state intent, extract metadata, generate formula, execute, inspect, save) and run time (select formula, load new data, execute, use result)." style="max-width: 640px;">
+        <figcaption>Orange: steps that involve the LLM; green: steps that run locally. Dashed arrows carry optional execution feedback.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Key numbers -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">Cost and measurements</h2>
+      <div class="columns key-numbers">
+        <div class="column"><div class="box"><div class="num">Once</div><div class="lbl">inference per analysis, independent of the data size <em>N</em> and of the number of runs <em>R</em></div></div></div>
+        <div class="column"><div class="box"><div class="num">&asymp;&nbsp;R&times;</div><div class="lbl">less inference than a code-interpreter agent when an analysis is re-run <em>R</em> times</div></div></div>
+        <div class="column"><div class="box"><div class="num">21&ndash;302&times;</div><div class="lbl">smaller: metadata vs. raw data on four public datasets</div></div></div>
+        <div class="column"><div class="box"><div class="num">8B</div><div class="lbl">parameters: a local model on a laptop passed all benchmark tasks</div></div></div>
+      </div>
+
+      <h3 class="title is-5">What crosses the inference boundary</h3>
+      <div class="table-wrap">
+        <table class="table is-striped is-narrow is-fullwidth">
+          <thead><tr><th>Dataset</th><th class="has-text-right">Rows</th><th class="has-text-right">Columns</th><th class="has-text-right">Raw data (bytes)</th><th class="has-text-right">Metadata (bytes)</th><th class="has-text-right">Ratio</th></tr></thead>
+          <tbody>
+            <tr><td>birdstrikes</td><td class="has-text-right">10,000</td><td class="has-text-right">14</td><td class="has-text-right">1,213,329</td><td class="has-text-right">4,018</td><td class="has-text-right">302&times;</td></tr>
+            <tr><td>seattle-weather</td><td class="has-text-right">1,461</td><td class="has-text-right">6</td><td class="has-text-right">48,219</td><td class="has-text-right">361</td><td class="has-text-right">134&times;</td></tr>
+            <tr><td>disasters</td><td class="has-text-right">803</td><td class="has-text-right">3</td><td class="has-text-right">18,840</td><td class="has-text-right">318</td><td class="has-text-right">59&times;</td></tr>
+            <tr><td>gapminder-health-income</td><td class="has-text-right">187</td><td class="has-text-right">5</td><td class="has-text-right">8,605</td><td class="has-text-right">409</td><td class="has-text-right">21&times;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="is-size-7">Datasets from the vega-datasets collection. The ratio grows with the number of rows, since the metadata of a column is bounded while the data grows linearly.</p>
+
+      <h3 class="title is-5">Can a small local model be the Generator?</h3>
+      <div class="table-wrap">
+        <table class="table is-striped is-narrow is-fullwidth">
+          <thead><tr><th>Model</th><th>Thinking</th><th>Runs on</th><th class="has-text-right">Aggr.</th><th class="has-text-right">Regr.</th><th class="has-text-right">Refin.</th><th class="has-text-right">Latency</th></tr></thead>
+          <tbody>
+            <tr><td>gemini-3-flash-preview</td><td>low</td><td>cloud</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">7.4 s</td></tr>
+            <tr><td>gemini-3-flash-preview</td><td>default</td><td>cloud</td><td class="has-text-right">100%</td><td class="has-text-right">67%</td><td class="has-text-right">100%</td><td class="has-text-right">10.5 s</td></tr>
+            <tr><td>gemini-3.5-flash</td><td>default</td><td>cloud</td><td class="has-text-right">67%</td><td class="has-text-right">33%</td><td class="has-text-right">100%</td><td class="has-text-right">32.3 s</td></tr>
+            <tr><td><strong>qwen3:8b</strong></td><td>low</td><td>laptop (Apple M5, 16 GB, Ollama)</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">22.6 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="is-size-7">Pass rates of generated formulas, graded mechanically against golden values (disasters dataset, 3 runs per task). Indicative only, but they suggest the Generator does not need to be a frontier cloud model.</p>
+    </div>
+  </section>
+
+  <!-- vs code interpreter -->
+  <section class="section">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">Code-interpreter agents vs. Metadata-Driven AI</h2>
+      <p>A careful code-interpreter agent <em>may</em> behave like the pattern, but nothing in its architecture guarantees it. Metadata-Driven AI turns these behaviours into constraints that hold by construction.</p>
+      <div class="table-wrap">
+        <table class="table is-striped is-fullwidth">
+          <thead><tr><th></th><th>Code-interpreter agent</th><th>Metadata-Driven AI</th></tr></thead>
+          <tbody>
+            <tr><th>Where the data goes</th><td>uploaded to the provider's sandbox</td><td>stays where it is; formulas run next to it</td></tr>
+            <tr><th>What the model sees</th><td>whatever the agent inspects: previews, printed values, errors</td><td>metadata; results go to the user, and back to the model only when allowed</td></tr>
+            <tr><th>Lifecycle of the code</th><td>ephemeral, part of a conversation</td><td>persistent artifact with declared dependencies</td></tr>
+            <tr><th>Re-running on new data</th><td>new session, new inference, possibly different code</td><td>no inference; dependency check, then execution</td></tr>
+            <tr><th>Inference grows with</th><td>number of runs</td><td>number of distinct analyses</td></tr>
+            <tr><th>Reproducibility</th><td>not guaranteed</td><td>guaranteed for a given formula and input</td></tr>
+            <tr><th>Location of the model</th><td>provider's cloud</td><td>any: cloud, on premises, or local</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3">Three case studies, three implementations</h2>
+      <p class="mb-5">The same participants recur in each; what varies is the form of the metadata, the optional participants, and the unit of reuse.</p>
+      <div class="columns is-multiline">
+        <div class="column is-one-third">
+          <div class="card case-card">
+            <div class="card-image"><a href="static/images/geo_solar_audit.jpg" target="_blank"><img src="static/images/geo_solar_audit.jpg" alt="Solar audit result: building footprints and parking lots intersected with a cadastral parcel" loading="lazy"></a></div>
+            <div class="card-content content">
+              <h3 class="title is-5">Geospatial PV prospection</h3>
+              <p>Find companies in France whose roofs and parking lots could host solar panels. Formulas orchestrate <strong>live public APIs</strong> (company register, IGN, OpenStreetMap) through the API Proxy; the model only knows the API contracts.</p>
+              <p class="is-size-7"><em>Metadata:</em> API contracts &middot; <em>Reuse:</em> new prospects and areas</p>
+            </div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="card case-card">
+            <div class="card-image"><div class="placeholder-img"><i class="fas fa-file-invoice-dollar"></i></div></div>
+            <div class="card-content content">
+              <h3 class="title is-5">Bank-statement extraction</h3>
+              <p>One sample statement becomes a reusable <strong>extractor</strong> for that bank's layout. Every later statement is processed in the browser with <strong>no AI</strong>, replacing a per-document OCR + LLM pipeline.</p>
+              <p class="is-size-7"><em>Metadata:</em> structure-preserving text of one sample &middot; <em>Reuse:</em> every future statement of the same layout</p>
+            </div>
+          </div>
+        </div>
+        <div class="column is-one-third">
+          <div class="card case-card">
+            <div class="card-image"><a href="static/images/clima_explain_panel.jpg" target="_blank"><img src="static/images/clima_explain_panel.jpg" alt="Clima Platform dashboard chart explanation panel" loading="lazy"></a></div>
+            <div class="card-content content">
+              <h3 class="title is-5">Smart-city dashboards</h3>
+              <p>A conversational assistant on the CLIMABOROUGH <strong>Clima Platform</strong>, built on the BESSER low-code platform. Metadata comes from the application's own <strong>domain model</strong>; generated widgets are declarative.</p>
+              <p class="is-size-7"><em>Metadata:</em> schemas, statistics, B-UML model &middot; <em>Reuse:</em> widgets re-rendered on new values</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{pawlak2026metadatadriven,
+  title         = {Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs},
+  author        = {Pawlak, Renaud and Sulejmani, Armen and Cabot, Jordi},
+  year          = {2026},
+  eprint        = {ARXIV_ID},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/ARXIV_ID}
+}</code></pre>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
