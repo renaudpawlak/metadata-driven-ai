@@ -62,8 +62,6 @@
     .table-wrap { overflow-x: auto; }
     .case-card { height: 100%; }
     .case-card .card-image img { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; }
-    .case-card .placeholder-img { height: 220px; display: flex; align-items: center; justify-content: center;
-                                  background: #eef2ff; color: #2563eb; font-size: 4rem; }
     .key-numbers .box { text-align: center; height: 100%; }
     .key-numbers .num { font-size: 2.2rem; font-weight: 800; color: #2563eb; line-height: 1.1; }
     .key-numbers .lbl { font-size: 0.95rem; color: #4a4a4a; margin-top: 0.4rem; }
@@ -212,31 +210,14 @@
     </div>
   </section>
 
-  <!-- Workflows -->
-  <section class="section">
-    <div class="container is-max-desktop content">
-      <h2 class="title is-3">Design time and run time</h2>
-      <p>
-        At <strong>design time</strong>, the user iterates with the Generator, which only sees metadata, until the formula produces the expected result on the real data.
-        Execution feedback (errors, logs) is returned to the model only when, and in the form, the application allows.
-        At <strong>run time</strong>, a stored formula is selected, its declared dependencies are checked against the new data, and it is executed &mdash; no inference.
-      </p>
-      <figure class="figure">
-        <img src="static/images/workflows.png" alt="The two workflows of the pattern: design time (state intent, extract metadata, generate formula, execute, inspect, save) and run time (select formula, load new data, execute, use result)." style="max-width: 640px;">
-        <figcaption>Orange: steps that involve the LLM; green: steps that run locally. Dashed arrows carry optional execution feedback.</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <!-- Key numbers -->
-  <section class="section hero is-light">
+  <section class="section">
     <div class="container is-max-desktop content">
       <h2 class="title is-3">Cost and measurements</h2>
       <div class="columns key-numbers">
         <div class="column"><div class="box"><div class="num">Once</div><div class="lbl">inference per analysis, independent of the data size <em>N</em> and of the number of runs <em>R</em></div></div></div>
         <div class="column"><div class="box"><div class="num">&asymp;&nbsp;R&times;</div><div class="lbl">less inference than a code-interpreter agent when an analysis is re-run <em>R</em> times</div></div></div>
         <div class="column"><div class="box"><div class="num">21&ndash;302&times;</div><div class="lbl">smaller: metadata vs. raw data on four public datasets</div></div></div>
-        <div class="column"><div class="box"><div class="num">8B</div><div class="lbl">parameters: a local model on a laptop passed all benchmark tasks</div></div></div>
       </div>
 
       <h3 class="title is-5">What crosses the inference boundary</h3>
@@ -253,24 +234,11 @@
       </div>
       <p class="is-size-7">Datasets from the vega-datasets collection. The ratio grows with the number of rows, since the metadata of a column is bounded while the data grows linearly.</p>
 
-      <h3 class="title is-5">Can a small local model be the Generator?</h3>
-      <div class="table-wrap">
-        <table class="table is-striped is-narrow is-fullwidth">
-          <thead><tr><th>Model</th><th>Thinking</th><th>Runs on</th><th class="has-text-right">Aggr.</th><th class="has-text-right">Regr.</th><th class="has-text-right">Refin.</th><th class="has-text-right">Latency</th></tr></thead>
-          <tbody>
-            <tr><td>gemini-3-flash-preview</td><td>low</td><td>cloud</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">7.4 s</td></tr>
-            <tr><td>gemini-3-flash-preview</td><td>default</td><td>cloud</td><td class="has-text-right">100%</td><td class="has-text-right">67%</td><td class="has-text-right">100%</td><td class="has-text-right">10.5 s</td></tr>
-            <tr><td>gemini-3.5-flash</td><td>default</td><td>cloud</td><td class="has-text-right">67%</td><td class="has-text-right">33%</td><td class="has-text-right">100%</td><td class="has-text-right">32.3 s</td></tr>
-            <tr><td><strong>qwen3:8b</strong></td><td>low</td><td>laptop (Apple M5, 16 GB, Ollama)</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">100%</td><td class="has-text-right">22.6 s</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="is-size-7">Pass rates of generated formulas, graded mechanically against golden values (disasters dataset, 3 runs per task). Indicative only, but they suggest the Generator does not need to be a frontier cloud model.</p>
     </div>
   </section>
 
   <!-- vs code interpreter -->
-  <section class="section">
+  <section class="section hero is-light">
     <div class="container is-max-desktop content">
       <h2 class="title is-3">Code-interpreter agents vs. Metadata-Driven AI</h2>
       <p>A careful code-interpreter agent <em>may</em> behave like the pattern, but nothing in its architecture guarantees it. Metadata-Driven AI turns these behaviours into constraints that hold by construction.</p>
@@ -292,7 +260,7 @@
   </section>
 
   <!-- Case studies -->
-  <section class="section hero is-light">
+  <section class="section">
     <div class="container is-max-desktop">
       <h2 class="title is-3">Three case studies, three implementations</h2>
       <p class="mb-5">The same participants recur in each; what varies is the form of the metadata, the optional participants, and the unit of reuse.</p>
@@ -309,7 +277,7 @@
         </div>
         <div class="column is-one-third">
           <div class="card case-card">
-            <div class="card-image"><div class="placeholder-img"><i class="fas fa-file-invoice-dollar"></i></div></div>
+            <div class="card-image"><a href="static/images/bank_statement_sample.jpg" target="_blank"><img src="static/images/bank_statement_sample.jpg" alt="Sample (fictional) bank statement" loading="lazy"></a></div>
             <div class="card-content content">
               <h3 class="title is-5">Bank-statement extraction</h3>
               <p>One sample statement becomes a reusable <strong>extractor</strong> for that bank's layout. Every later statement is processed in the browser with <strong>no AI</strong>, replacing a per-document OCR + LLM pipeline.</p>
@@ -332,7 +300,7 @@
   </section>
 
   <!-- BibTeX -->
-  <section class="section" id="BibTeX">
+  <section class="section hero is-light" id="BibTeX">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
         <h2 class="title">BibTeX</h2>
@@ -362,6 +330,7 @@
             <p>
               This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
               This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+              <br>Sample bank statement image: <a href="https://commons.wikimedia.org/wiki/File:BankStatementChequing.png" target="_blank">Sergio Ortega, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a> (fictional bank).
             </p>
           </div>
         </div>
