@@ -1,13 +1,8 @@
 # Metadata-Driven AI — project page
 
-Project page for the paper *Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs* (Pawlak, Sulejmani, Cabot — LIST).
+Live at https://renaudpawlak.github.io/metadata-driven-ai/
 
-## Before publishing
-
-Replace the placeholders in `index.html`:
-
-- `ARXIV_ID` — the arXiv identifier (e.g. `2512.01234`)
-- `PAGE_URL` — the GitHub Pages URL (e.g. `https://<user>.github.io/<repo>`)
+Project page for the paper [arXiv:2611.24661](https://arxiv.org/abs/2611.24661), *Metadata-Driven AI: An Architectural Pattern for Sustainable Data Analysis with LLMs* (Pawlak, Sulejmani, Cabot — LIST).
 
 ## Publishing with GitHub Pages
 
